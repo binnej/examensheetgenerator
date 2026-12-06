@@ -4,6 +4,10 @@
 
 De Examensheet generator is een eenvoudige webpagina voor leerkrachten secundair onderwijs. Via je browser geef je de opbouw van je examen in: delen, vragen, maximumpunten, onderdelen en tags. De pagina maakt daar een Excelbestand van waarin je enkel nog de punten van je leerlingen moet intikken. Totalen, percentages per onderdeel en een persoonlijk commentaar per leerling rekent Excel zelf uit.
 
+Enthousiast? Klik op de link om het uit te proberen!
+
+[https://binnej.github.io/examensheetgenerator/Examensheet-generator.html](Examensheet-generator.html)
+
 Voorbeeld: je hebt een examen wiskunde dat bestaat uit twee delen. Deel één bestaat uit de onderdelen getallenkennis en meetkunde. Deel twee bestaat uit de onderdelen meetkunde en analyse. 
 In de webbrowser geef je dan in welke vraag bij welk onderdeel hoort. De gegenereerde excelsheet rekent voor jou uit:
 - Wat het totaal is op elk deel
@@ -17,7 +21,8 @@ Je kan ook tags toevoegen om extra totalen te berekenen. Zo kan je de tag basis 
 
 *Op de basisvragen en verdieping scoorde je 95% en 60%.*
 
-
+![image](images/onderdelenentags.png)
+![image](images/onderdelenenvragen.png)
 
 ## Waarom handig?
 
@@ -29,7 +34,7 @@ Een examen verbeteren is meer dan punten optellen. Je wilt ook weten waar de kla
 - **Tags voor een tweede blik.** Met tags (bv. *basis* en *verdieping*) tel je punten samen over onderdelen heen. Zo zie je of een leerling de basisleerstof beheerst, maar verdiepingsvragen mist. Tags tellen niet mee in de eindscore.
 - **Persoonlijk commentaar automatisch.** Elke leerling krijgt een zin zoals: *"Jan, op getallenkennis en meetkunde haalde je 80% en 65%. Op de verdieping scoorde je 40%."* Die kun je gebruiken in een rapport of feedbackgesprek.
 - **Meerdere delen.** Een examen met bijvoorbeeld een deel zonder en een deel met rekenmachine krijgt per deel een eigen tabel plus een samenvatting.
-- **Hergebruik.** Sla je examenopbouw op als JSON-bestand en pas ze volgend jaar of voor een volgend examen aan.
+- **Hergebruik.** Sla je examenopbouw op als JSON-bestand en laad dat bestand het volgende jaar terug in en je hoeft enkel nog de vragen te updaten. 
 - **Kopieerbaar voor een hele vakgroep.** Eén keer instellen, delen met collega's, klaar.
 - **Geen account en geen installatie van software.** Het is één HTML-bestand.
 
