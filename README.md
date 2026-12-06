@@ -1,4 +1,4 @@
-# Examensheet generator
+# Examensheetgenerator
 
 **Een kant en klare verbetersheet voor Excel, in een paar minuten.**
 
@@ -6,7 +6,7 @@ De Examensheet generator is een eenvoudige webpagina voor leerkrachten secundair
 
 Enthousiast? Klik op de link om het uit te proberen!
 
-[https://binnej.github.io/examensheetgenerator/Examensheet-generator.html](Examensheet-generator.html)
+[Examensheetgenerator](https://binnej.github.io/examensheetgenerator/Examensheet-generator.html)
 
 Voorbeeld: je hebt een examen wiskunde dat bestaat uit twee delen. Deel één bestaat uit de onderdelen getallenkennis en meetkunde. Deel twee bestaat uit de onderdelen meetkunde en analyse. 
 In de webbrowser geef je dan in welke vraag bij welk onderdeel hoort. De gegenereerde excelsheet rekent voor jou uit:
