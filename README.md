@@ -9,9 +9,15 @@ In de webbrowser geef je dan in welke vraag bij welk onderdeel hoort. De gegener
 - Wat het totaal is op elk deel
 - Hoeveel elke leerling scoort op elk onderdeel.
 Dit wordt samengevat in een automatisch gegenereerde commentaar.
-Bijvoorbeeld: *Peter, op getallenkennis, meetkunde en analyse scoorde je 73%, 85% en 65%.*
+Bijvoorbeeld:
 
-Je kan ook tags toevoegen om extra totalen te berekenen. Zo kan je de tag basis en verdieping toevoegen. Er komt dan een extra commentaar bij. *Op de basisvragen en verdieping scoorde je 95% en 60%.*
+*Peter, op getallenkennis, meetkunde en analyse scoorde je 73%, 85% en 65%.*
+
+Je kan ook tags toevoegen om extra totalen te berekenen. Zo kan je de tag basis en verdieping toevoegen. Er komt dan een extra commentaar bij. 
+
+*Op de basisvragen en verdieping scoorde je 95% en 60%.*
+
+
 
 ## Waarom handig?
 
