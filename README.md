@@ -2,7 +2,16 @@
 
 **Een kant en klare verbetersheet voor Excel, in een paar minuten.**
 
-De Examensheet generator is een eenvoudige webpagina voor leerkrachten secundair onderwijs. Je geeft in de browser de opbouw van je examen in: delen, vragen, maximumpunten, onderdelen en tags. De pagina maakt daar een Excelbestand van waarin je enkel nog de punten van je leerlingen moet intikken. Totalen, percentages per onderdeel en een persoonlijk commentaar per leerling rekent Excel zelf uit.
+De Examensheet generator is een eenvoudige webpagina voor leerkrachten secundair onderwijs. Via je browser geef je de opbouw van je examen in: delen, vragen, maximumpunten, onderdelen en tags. De pagina maakt daar een Excelbestand van waarin je enkel nog de punten van je leerlingen moet intikken. Totalen, percentages per onderdeel en een persoonlijk commentaar per leerling rekent Excel zelf uit.
+
+Voorbeeld: je hebt een examen wiskunde dat bestaat uit twee delen. Deel één bestaat uit de onderdelen getallenkennis en meetkunde. Deel twee bestaat uit de onderdelen meetkunde en analyse. 
+In de webbrowser geef je dan in welke vraag bij welk onderdeel hoort. De gegenereerde excelsheet rekent voor jou uit:
+- Wat het totaal is op elk deel
+- Hoeveel elke leerling scoort op elk onderdeel.
+Dit wordt samengevat in een automatisch gegenereerde commentaar.
+Bijvoorbeeld: *Peter, op getallenkennis, meetkunde en analyse scoorde je 73%, 85% en 65%.*
+
+Je kan ook tags toevoegen om extra totalen te berekenen. Zo kan je de tag basis en verdieping toevoegen. Er komt dan een extra commentaar bij. *Op de basisvragen en verdieping scoorde je 95% en 60%.*
 
 ## Waarom handig?
 
@@ -53,27 +62,12 @@ Het Excelbestand geeft dan per leerling onder meer de punten voor G en M, het to
 
 ## Installeren
 
-Je hoeft niets te installeren. De hele tool is één bestand: `index.html`.
-
-### Optie 1: lokaal gebruiken
-1. Download `index.html` (op GitHub: *Code* > *Download ZIP*, of open het bestand en kies *Download raw file*).
-2. Dubbelklik erop. Het opent in je browser.
-
-### Optie 2: online zetten via GitHub Pages
-1. Maak een GitHub-repository en upload `index.html` en deze `README.md`.
-2. Ga naar *Settings* > *Pages*.
-3. Kies bij *Source* de branch `main` en de map `/ (root)`, en bewaar.
-4. Na enkele minuten staat de pagina online op `https://<jouw-gebruikersnaam>.github.io/<naam-repository>/`.
-
-### Optie 3: op de schoolserver
-Zet `index.html` op de website of het intranet van je school. Er is geen server of database nodig.
-
-> Het bestand `Examensheet-generator.html` kun je gewoon hernoemen naar `index.html`.
+Je hoeft niets te installeren. De hele tool is één bestand: `Examensheet-generator.html`. Download dit bestand en zet het bv. op je desktop. Dubbelklikken en de generator opent. Je kan de tool ook gebruiken via deze link: 
 
 ## Privacy
 
 - Wat je invult blijft in je browser. De generator stuurt geen examens of leerlingengegevens door.
-- In het gegenereerde Excelbestand staan geen leerlingnamen. Die typ je er zelf in, lokaal in Excel.
+- In het gegenereerde Excelbestand staan geen leerlingnamen. Die typ je er zelf in, lokaal in Excel. Tip: exporteer een klassenlijst via smartschool en plak de namen van je leerlingen in de excelsheet. 
 - Je werk wordt automatisch bewaard in de browser waarmee je werkt, zodat je ongestoord kunt verdergaan. Op een gedeelde computer gebruik je *Nieuw leeg examen* om dat te wissen.
 - Om te werken laadt de pagina de bibliotheek ExcelJS vanaf cdnjs en lettertypes vanaf Google Fonts. Daarvoor is internet nodig.
 
