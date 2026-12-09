@@ -323,6 +323,47 @@ function buildWorkbook(ExcelJS,state){
   /* maximumrij vet */
   blocks.forEach(b=>{for(let k=0;k<b.names.length;k++){ws.getCell(MR,b.c0+k).font={bold:true};}});
 
+  /* voorwaardelijke opmaak */
+  let prio=1;
+  const fill=argb=>({type:'pattern',pattern:'solid',bgColor:{argb:argb}});
+  const RED={fill:fill('FFFFC7CE'),font:{color:{argb:'FF9C0006'}}};
+  const GREEN={fill:fill('FFC6EFCE'),font:{color:{argb:'FF006100'}}};
+  const YELLOW={fill:fill('FFFFEB9C'),font:{color:{argb:'FF9C5700'}}};
+
+  /* 1. ongeldige punten: groter dan het maximum, negatief of geen getal.
+        Lege vakjes blijven ongemoeid. */
+  parts.forEach(p=>{
+    const first=p.q[0].col,last=p.q[p.q.length-1].col;
+    const x=ref(first,R0),mx=colName(first)+'$'+MR;
+    ws.addConditionalFormatting({
+      ref:ref(first,R0)+':'+ref(last,RL),
+      rules:[{type:'expression',priority:prio++,
+        formulae:['AND('+x+'<>"",OR(NOT(ISNUMBER('+x+')),'+x+'<0,'+x+'>'+mx+'))'],
+        style:RED}]
+    });
+  });
+
+  /* 2. totalen (punten en %): groen >= 70%, geel 50-70%, rood < 50%.
+        Pas als er in de rij minstens één score staat, anders blijft alles leeg. */
+  const countPart=p=>'COUNT('+ref(p.q[0].col,R0)+':'+ref(p.q[p.q.length-1].col,R0)+')';
+  function colorTotal(totCol,pctCol,cnt){
+    const pctOfTot='IFERROR(ROUND('+ref(totCol,R0)+'/'+colName(totCol)+'$'+MR+'*100,0),0)';
+    const pctSelf=ref(pctCol,R0);
+    [[totCol,pctOfTot],[pctCol,pctSelf]].forEach(function(a){
+      const col=a[0],v=a[1];
+      ws.addConditionalFormatting({
+        ref:ref(col,R0)+':'+ref(col,RL),
+        rules:[
+          {type:'expression',priority:prio++,formulae:['AND('+cnt+'>0,'+v+'>=70)'],style:GREEN},
+          {type:'expression',priority:prio++,formulae:['AND('+cnt+'>0,'+v+'<50)'],style:RED},
+          {type:'expression',priority:prio++,formulae:['AND('+cnt+'>0,'+v+'>=50,'+v+'<70)'],style:YELLOW}
+        ]
+      });
+    });
+  }
+  parts.forEach(p=>colorTotal(p.tot,p.pct,countPart(p)));
+  colorTotal(S.tot,S.totPct,'('+parts.map(countPart).join('+')+')');
+
   /* instellingen */
   const w2=wb.addWorksheet('Instellingen');
   let r=1;
